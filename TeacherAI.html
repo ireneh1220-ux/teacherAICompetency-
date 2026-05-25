@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教師 AI 素養自我評估問卷</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --secondary-color: #3182ce;
+            --background-color: #f7fafc;
+            --card-background: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --success-color: #38a169;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .instructions ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .dimension-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .dimension-title {
+            color: #1a365d;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .level-section {
+            margin-bottom: 30px;
+            border-left: 4px solid #cbd5e0;
+            padding-left: 15px;
+        }
+
+        .level-section:last-child {
+            margin-bottom: 10px;
+        }
+
+        .level-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            background-color: #ebf8ff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .question-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            flex: 1;
+            padding-right: 20px;
+            font-size: 0.98rem;
+            text-align: justify;
+        }
+
+        .options-group {
+            display: flex;
+            gap: 15px;
+            min-width: 130px;
+            justify-content: flex-end;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            background: #f7fafc;
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background: #edf2f7;
+        }
+
+        .option-label input {
+            margin-right: 6px;
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .submit-btn:hover {
+            background-color: #2f855a;
+        }
+
+        /* 診斷報告區塊樣式 */
+        #report-section {
+            display: none;
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 35px;
+            margin-top: 40px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #cbd5e0;
+        }
+
+        .report-title {
+            color: #2c5282;
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 2px dashed #cbd5e0;
+            padding-bottom: 15px;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+
+        .result-table th, .result-table td {
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            text-align: left;
+        }
+
+        .result-table th {
+            background-color: #edf2f7;
+            color: #2d3748;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        .badge-1 { background-color: #fee2e2; color: #991b1b; }
+        .badge-2 { background-color: #fef3c7; color: #92400e; }
+        .badge-3 { background-color: #d1fae5; color: #065f46; }
+        .badge-0 { background-color: #e2e8f0; color: #475569; }
+
+        .suggestion-box {
+            background-color: #f7fafc;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .suggestion-box h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #2b6cb0;
+            font-size: 1.1rem;
+        }
+
+        .suggestion-box p {
+            margin: 0;
+            text-align: justify;
+        }
+
+        .closing-remarks {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            border-radius: 8px;
+            text-align: center;
+            font-style: normal;
+            color: #744210;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>教師 AI 素養自我評估問卷</h1>
+        <div class="instructions">
+            <strong>親愛的老師，您好：</strong><br>
+            本自我評估問卷旨在協助您理解自身在 AI 時代中的專業定位與能力發展狀態，作為個人自我評估與後續專業成長規劃的起點。問卷指標依據「教師 AI 素養框架」的四個核心面向轉化而成，各面向皆包含三個循序漸進的螺旋發展層級。<br><br>
+            <strong>💡 填答說明：</strong>
+            <ul>
+                <li>請從您目前的<strong>教學實務與日常科技應用</strong>經驗出發，仔細閱讀各項指標。</li>
+                <li>若您對該指標所描述的能力與行為<strong>大部分有信心</strong>，請選擇<strong>【是】</strong>。</li>
+                <li>若僅有<strong>少部分符合或缺乏信心</strong>，請選擇<strong>【否】</strong>。</li>
+            </ul>
+        </div>
+    </header>
+
+    <form id="survey-form">
+        <div class="dimension-card">
+            <h2 class="dimension-title">（一）AI 倫理</h2>
+            
+            <div class="level-section">
+                <div class="level-title">層級 1-1：取得理解（掌握AI技術與倫理）</div>
+                <div class="question-item">
+                    <div class="question-text">1-1-1 我能理解AI的訓練邏輯與數據來源，並判讀生成內容中可能隱含的公平性、透明性與隱私議題。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_1_1" value="yes" required> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_1_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-1-2 我能主動防範個人資料洩漏風險，並能將隱私保護原則轉化為教學案例，引導學生建立數位足跡的保護意識。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_1_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_1_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-1-3 我能辨識AI的偏見、幻覺（錯誤資訊）與資訊安全侷限，在教學使用前先評估工具的適用性，避免盲目依賴。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_1_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_1_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 1-2：深化應用（內化AI倫理、實踐教學責任）</div>
+                <div class="question-item">
+                    <div class="question-text">1-2-1 我能釐清AI應用中各方利害關係人的責任，並引導學生掌握辨識及解決倫理傷害的方法。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_2_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_2_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-2-2 我能維持專業判斷而不盲從AI建議，並透過持續的自我監控與社群反思，確保教學符合專業倫理。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_2_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_2_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-2-3 我能參與或主導校園與班級AI使用規範的制訂（如簽署公約），並在實踐過程中滾動式優化。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_2_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_2_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 1-3：創造轉型（形塑以AI促進創新的倫理）</div>
+                <div class="question-item">
+                    <div class="question-text">1-3-1 我能將公平、隱私及「環境永續（如碳足跡）」等倫理議題融入AI教學，並與師生社群共同建構具倫理意識的解決方案。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_3_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_3_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-3-2 我能翻轉傳統講述，開發如「情境模擬」或「倫理桌遊」等創新教學模式，引導學生在倫理兩難中發展批判思辨與行動力。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_3_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_3_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">1-3-3 我能帶領師生共創AI實踐準則，深入探討AI對勞動權益、文化與社會制度的衝擊，提升師生參與AI公共事務的素養。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_1_3_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_1_3_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-card">
+            <h2 class="dimension-title">（二）AI 基礎與技術</h2>
+            
+            <div class="level-section">
+                <div class="level-title">層級 2-1：取得理解（培養AI的基礎知識）</div>
+                <div class="question-item">
+                    <div class="question-text">2-1-1 我能區分「鑑別式」與「生成式」AI的差異，並參考國內外風險分級概念，評估不同教育工具在教學場景的適用性。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_1_1" value="yes" required> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_1_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-1-2 我能理解AI的機率預測邏輯與演算法偏見，並重視在地數據應用（如TAIDE）以維護個人與學校的數位主權。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_1_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_1_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-1-3 我能警覺AI的「幻覺」與「認知卸載」風險，並透過過程導向評量，確保教師在教學決策中維持「人類自主」的主體地位。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_1_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_1_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 2-2：深化應用（應用AI的技能）</div>
+                <div class="question-item">
+                    <div class="question-text">2-2-1 我能優先選用符合資安規範並具備「教學鷹架」功能的AI工具，並能依據任務性質與教學節奏，將工具自然融入教學流程。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_2_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_2_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-2-2 我能運用精準提示詞及「慢AI」迭代模式與系統進行深度協作，透過多輪對話產出差異化教材，並維持教師的主導地位。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_2_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_2_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-2-3 我能對AI產出進行嚴謹的事實與倫理檢核，並由單向指令進階至「協同合作」模式，主動對AI產出的最終結果負責。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_2_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_2_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 2-3：創造轉型（使用AI創新）</div>
+                <div class="question-item">
+                    <div class="question-text">2-3-1 我能設計人工智慧代理人來自動化處理行政與教學庶務，將節省的時間轉化為與學生的深度互動及社會情感學習。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_3_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_3_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-3-2 我能運用檢索增強生成（RAG）等技術優化數據品質，引進在地化資料以減少文化偏誤，並透過數據分析輔助精準的教學決策。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_3_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_3_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2-3-3 我能以系統性思維參與校園AI政策、基礎設施及安全指引的制定，推動符合倫理規範且公平永續的校園AI生態系。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_2_3_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_2_3_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-card">
+            <h2 class="dimension-title">（三）AI 賦能教學</h2>
+            
+            <div class="level-section">
+                <div class="level-title">層級 3-1：取得理解（善用AI輔助學科教學）</div>
+                <div class="question-item">
+                    <div class="question-text">3-1-1 我能依據學科特質與適性學習需求，明確界定教學目標，並評估選用合適的AI工具來輔助教學準備與診斷回饋。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_1_1" value="yes" required> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_1_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-1-2 我能分析AI工具對學習成效、協作溝通與高層次學習的促進作用，並能與同儕分享經驗以持續微調教學策略。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_1_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_1_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-1-3 我能在「設計—實施—反思」循環中，優化對特殊需求學生的AI支持，並確保在使用歷程中維持教師的專業決定權。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_1_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_1_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 3-2：深化應用（整合AI與教學法）</div>
+                <div class="question-item">
+                    <div class="question-text">3-2-1 我能系統性評估AI與多元教學法的整合，考量倫理與學習目標以促進學生的高階思考與社會情緒學習，並透過同儕協作優化策略。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_2_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_2_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-2-2 我能運用AIPACK專業知識進行以學生為中心的學習設計，將AI融入跨學科教學與評量，培養學生的批判思辨與人機協作能力。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_2_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_2_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-2-3 我能運用學習數據並透過「設計—實施—反思」循環（或行動研究），檢視AI整合教學對學生自主學習與師生互動的影響，持續精進教學品質。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_2_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_2_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 3-3：創造轉型（促進AI教學轉型創新）</div>
+                <div class="question-item">
+                    <div class="question-text">3-3-1 我能分析教學難點，靈活「選用組合」或「設計」AI應用程式（如人工智慧代理人），突破現有教學限制並支持學生的探究與專題式學習。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_3_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_3_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-3-2 我能定義「教師—AI—學生」的動態互動模式，設計激發自主能動性的跨學科任務，引導學生利用AI進行構想發展而非僅尋求標準答案。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_3_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_3_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3-3-3 我能建立師、生、機三方的正向回饋循環，透過數據分析持續優化AI系統與自身專業，實踐以人為中心、包容且創新的教育願景。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_3_3_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_3_3_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-card">
+            <h2 class="dimension-title">（四）AI 促進專業發展</h2>
+            
+            <div class="level-section">
+                <div class="level-title">層級 4-1：取得理解（覺知AI時代的專業角色實踐終身學習）</div>
+                <div class="question-item">
+                    <div class="question-text">4-1-1 我能理解AI時代教師角色的轉型，明確自身在教學判斷與倫理把關的責任，並以批判開放的態度參與社群學習。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_1_1" value="yes" required> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_1_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-1-2 我能運用評估工具辨識自身的AI素養需求，並為個人或專業社群規劃系統性、持續性的增能目標與學習路徑。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_1_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_1_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-1-3 我能辨識並選用符合在地文化、課綱規範且具無障礙特性的「AI教練」，以協助專業發展並有效減輕工作負擔。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_1_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_1_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 4-2：深化應用（應用AI與數據分析驅動專業發展）</div>
+                <div class="question-item">
+                    <div class="question-text">4-2-1 我能參與教師社群釐清人機協作的權責界線，擔任同儕教練分享經驗，並規劃個人與社群的中長程AI專業發展計畫。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_2_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_2_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-2-2 我能運用AI分析教學與社群協作數據，進行以資料為本的專業對話，並將零散的實踐歷程轉化為可累積的專業知識資源。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_2_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_2_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-2-3 我能運用生成式AI模擬班級經營或學習困境等多元情境，在確保隱私與無障礙的前提下，進行實務演練並累積成長紀錄。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_2_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_2_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-title">層級 4-3：創造轉型（結合AI共創教師專業發展）</div>
+                <div class="question-item">
+                    <div class="question-text">4-3-1 我能將AI應用由工具導向轉化為「意義驅動」，運用實證數據引領教育轉型，並確保技術創新能增進教育公平與學生福祉。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_3_1" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_3_1" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-3-2 我能以「學習設計師」身分主導人機協作，運用「人機混合教練」模式激發教學靈感，將專業重心回歸深度的人文互動。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_3_2" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_3_2" value="no"> 否</label>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4-3-3 我能扮演變革引領者，共創以人為中心的AI組織文化，並透過跨校協作整合系統化知識，推動可持續的專業成長模式。</div>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="q_4_3_3" value="yes"> 是</label>
+                        <label class="option-label"><input type="radio" name="q_4_3_3" value="no"> 否</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="calculateResult()">產生自我檢視報告</button>
+    </form>
+
+    <div id="report-section">
+        <h2 class="report-title">📊 您的 AI 素養自我檢視報告</h2>
+        <p>根據您剛剛的填答，系統依據「螺旋發展判定機制」（該層級達 2/3 以上項目選「是」即視為通過），計算出您目前的素養落點：</p>
+        
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>素養面向</th>
+                    <th>目前評定層級</th>
+                </tr>
+            </thead>
+            <tbody id="result-tbody">
+                </tbody>
+        </table>
+
+        <div id="suggestions-container">
+            </div>
+
+        <div class="closing-remarks">
+            <strong>💖 溫暖的期勉與感謝</strong><br><br>
+            親愛的老師，非常感謝您撥冗完成這份自我檢視！在人工智慧迅速發展的浪潮中，願意停下腳步反思、盤點審視自身的教學數位素養，本身就是一件極具勇氣且令人敬佩的事。<br><br>
+            AI 的引入並不是為了取代教師，而是為了幫我們分擔繁瑣的庶務，讓我們能有更多心力回歸到教育的本質——給予學生深度的人文關懷、情感支持與成長陪伴。無論您目前的評估結果落在任何層級，這都是您在專業成長路上閃閃發光的起點。教學創新的路上您並不孤單，學校與教師社群將是您最強大的後盾。讓我們帶著這份反思，一步步穩健前行，共創更具包容力、智慧與溫度的未來教育！
+        </div>
+    </div>
+</div>
+
+<script>
+    // 定義各面向與層級的對應題號與策略文本
+    const definition = {
+        1: {
+            name: "AI 倫理",
+            levels: {
+                1: { title: "取得理解", keys: ["q_1_1_1", "q_1_1_2", "q_1_1_3"], nextAction: "<b>下一步專業發展建議（邁向深化應用）：</b><br>您已具備良好的 AI 倫理意識與風險防範基礎！建議您下一步嘗試參與或主導班級內部 AI 使用公約的制定（如帶領學生共同簽署班級 AI 行為準則）。在教學中，試著有意識地維持自身專業判斷，不盲從 AI 建議，並主動加入校內教師社群，透過同儕反思與交流，思考各方利害關係人在教學應用中的責任界線，逐步將倫理防範內化為日常教學責任。" },
+                2: { title: "深化應用", keys: ["q_1_2_1", "q_1_2_2", "q_1_2_3"], nextAction: "<b>下一步專業發展建議（邁向創造轉型）：</b><br>您在日常教學與班級經營中，已展現出成熟的 AI 倫理實踐力！建議您下一步將視野擴展至更廣泛的社會與環境面向。嘗試將「環境永續（如 AI 帶來的碳足跡）」或「勞動權益、文化衝擊」等公共倫理議題融入教案中；同時，可以挑戰翻轉傳統的講述法，開發創新的教學模式，例如設計「AI 倫理情境模擬」或「倫理桌遊」，引導學生在複雜的倫理兩難中，發展高階的批判思辨與公共參與行動力。" },
+                3: { title: "創造轉型", keys: ["q_1_3_1", "q_1_3_2", "q_1_3_3"], nextAction: "<b>專業發展持續精進建議：</b><br>太棒了！您在 AI 倫理面向已具備卓越的變革引領力，能主導並形塑具創新與倫理意識的校園生態。建議您持續帶領跨校或校內師生共創更具前瞻性的 AI 實踐準則，甚至向外擴大您的影響力，於教育研習中分享您所開發的創新倫理教具（如桌遊或模擬情境），引領整體教育界深入探討 AI 對社會制度的衝擊，持續作為 AI 倫理公共事務的領頭羊。" }
+            },
+            unlockedZero: "<b>下一步專業發展建議（邁向取得理解）：</b><br>建議您先從基礎的 AI 倫理意識培養起。在日常使用 AI 工具時，主動留意其數據來源與個人資料防範，嘗試將基本隱私保護原則轉化為教學小案例，引導學生建立防範數位足跡外洩的意識；並在教學使用前先查核工具的侷限性，避免盲目依賴，以確保基本的資訊安全。"
+        },
+        2: {
+            name: "AI 基礎與技術",
+            levels: {
+                1: { title: "取得理解", keys: ["q_2_1_1", "q_2_1_2", "q_2_1_3"], nextAction: "<b>下一步專業發展建議（邁向深化應用）：</b><br>您已對 AI 的運作邏輯（如生成式與鑑別式差異、數據主權與風險）有了扎實的認知！建議您下一步從「理解」走向「協同操作」。在工具選擇上，優先挑選符合資安規範且具「教學鷹架」功能的工具自然融入流程；同時練習「慢 AI」迭代模式，學習撰寫精準提示詞，透過多輪對話產出更具差異化的教材。最重要的是，主動對 AI 產出的最終結果進行嚴謹的事實與倫理檢核，將人機關係由單向指令進階為雙向深度協作。" },
+                2: { title: "深化應用", keys: ["q_2_2_1", "q_2_2_2", "q_2_2_3"], nextAction: "<b>下一步專業發展建議（邁向創造轉型）：</b><br>您已具備高度流暢的人機協同技能，能與 AI 進行多輪對話深度協作！建議您下一步往系統化與自動化創新邁進。嘗試學習並設計「人工智慧代理人（AI Agent）」來自動化處理日常的行政與教學庶務；若行有餘力，可進一步了解檢索增強生成（RAG）等技術，嘗試引進在地化資料優化數據品質，減少文化偏誤，並主動參與校園 AI 政策、硬體基礎設施與安全指引的系統性制定，推動永續的校園 AI 生態系。" },
+                3: { title: "創造轉型", keys: ["q_2_3_1", "q_2_3_2", "q_2_3_3"], nextAction: "<b>專業發展持續精進建議：</b><br>恭喜您！您在 AI 技術層面已展現出系統性思維與卓越的創新研發能力。建議您持續運用 RAG 或人工智慧代理人等前瞻技術輔助學校進行精準的教學決策。您也可以將自己設計自動化行政與教學工具的實務經驗彙整成系統化知識，協助學校建構公平、安全且符合倫理的校園基礎建設，成為校園數位生態轉型的關鍵推手。" }
+            },
+            unlockedZero: "<b>下一步專業發展建議（邁向取得理解）：</b><br>建議您先從建立基礎知識開始。可以先嘗試區分「鑑別式」與「生成式」AI 的不同，並多接觸重視在地數據應用的教育 AI 工具（例如 TAIDE 或國內官方教育平台）。在操作時，保持對 AI「幻覺（錯誤資訊）」的警覺，藉此確保自己在教學決策中維持自主地位。"
+        },
+        3: {
+            name: "AI 賦能教學",
+            levels: {
+                1: { title: "取得理解", keys: ["q_3_1_1", "q_3_1_2", "q_3_1_3"], nextAction: "<b>下一步專業發展建議（邁向深化應用）：</b><br>您已成功踏出 AI 輔助教學的第一步，能依學科特質選用工具來準備教學與診斷回饋！建議您下一步嘗試將 AI 與「多元教學法（如探究學習、合作學習）」進行系統性整合。運用如 AIPACK 專業知識，進行以學生為中心的學習設計，將 AI 融入跨學科教學與多元評量中；同時，開始練習運用 AI 產出的學習數據，透過「設計—實施—反思」的行動研究循環，檢視 AI 對學生自主學習的實質影響，藉此培養學生的批判思辨與人機協作力。" },
+                2: { title: "深化應用", keys: ["q_3_2_1", "q_3_2_2", "q_3_2_3"], nextAction: "<b>下一步專業發展建議（邁向創造轉型）：</b><br>您已經是一位精通將 AI 整合進多元教學法與學習設計的優秀教師！建議您下一階段挑戰「轉型創新」。試著深入分析目前的教學難點，靈活選用、組合或動態設計特定的 AI 應用程式（如 AI 代理人），以支持學生的專題式學習（PBL）與自主探究。此外，建議您重新定義「教師—AI—學生」三者的動態互動模式，設計出能激發學生主動能動性的跨學科任務，引導學生利用 AI 進行多元構想發展，而非僅是尋求標準答案。" },
+                3: { title: "創造轉型", keys: ["q_3_3_1", "q_3_3_2", "q_3_3_3"], nextAction: "<b>專業發展持續精進建議：</b><br>非常令人讚佩！您已經成功實踐了以人為中心、包容且創新的教育願景。您能純熟地建構「師、生、機」三方的正向回饋循環，並以 AI 突破傳統教學限制。建議您持續深化這種動態互動模式的實證研究，並將您設計的跨學科專題任務或 AI 代理人應用案例在更大的教育研習、工作坊中公開分享，帶領更多教師同儕一同翻轉課堂，促進整體教學現場的創新轉型。" }
+            },
+            unlockedZero: "<b>下一步專業發展建議（邁向取得理解）：</b><br>建議您可以先從簡單的教學準備做起。嘗試依據您目前任教的學科特質，明確界定出一個小單元的教學目標，並評估選用適合的 AI 工具來幫忙產出基礎教材、學習單，或是提供學生初步的診斷回饋，體會 AI 作為學科教學輔助角色的便利性。"
+        },
+        4: {
+            name: "AI 促進專業發展",
+            levels: {
+                1: { title: "取得理解", keys: ["q_4_1_1", "q_4_1_2", "q_4_1_3"], nextAction: "<b>下一步專業發展建議（邁向深化應用）：</b><br>您已敏銳覺知到 AI 時代教師角色的轉型，並展現出終身學習的開放態度！建議您下一步嘗試利用 AI 與數據分析來驅動更深層的專業成長。主動參與或經營教師專業學習社群，在社群中擔任同儕教練分享您的實踐經驗；並練習運用 AI 來分析您的教學歷程或社群協作數據，進行資料為本的對話。您也可以運用生成式 AI 模擬班級經營、親師溝通或學生學習困境等多元情境，進行實務演練，將零散的經驗轉化為可累積的成長資源。" },
+                2: { title: "深化應用", keys: ["q_4_2_1", "q_4_2_2", "q_4_2_3"], nextAction: "<b>下一步專業發展建議（邁向創造轉型）：</b><br>您在社群協作、利用數據驅動專業發展及情境演練上，展現了卓越的實踐成效！建議您下一步將 AI 應用由工具導向升華為「意義驅動」。嘗試以「學習設計師」的身分來主導人機協作，探索「人機混合教練」模式來激發您的教學靈感，讓自己能將專業重心完全回歸到深度的人文互動上。同時，建議您扮演校園或跨校的變革引領者，共創以人為中心的 AI 組織文化，透過跨校協作整合系統化知識，推動可持續的教育轉型。" },
+                3: { title: "創造轉型", keys: ["q_4_3_1", "q_4_3_2", "q_4_3_3"], nextAction: "<b>專業發展持續精進建議：</b><br>極其優秀！您已經成功將 AI 融入專業發展的最高境界，成為引領教育變革的學習設計師與組織文化共創者。建議您持續深化「人機混合教練」模式的實踐，運用實證數據引領更大規模的教育轉型，並致力於利用技術創新來增進教育公平與學生福祉。鼓勵您對外發表跨校協作的系統化知識資源，為教育界建立可持續發展的共創專業成長模式。" }
+            },
+            unlockedZero: "<b>下一步專業發展建議（邁向取得理解）：</b><br>建議您保持批判且開放的態度，先從體驗開始。可以嘗試使用一些符合課綱規範、具無障礙特性的「AI 教練」工具，來協助規劃個人的增能目標，或用它來微幅減輕日常行政與教案編寫的工作負擔，感受 AI 帶來的專業成長支持。"
+        }
+    };
+
+    function calculateResult() {
+        const form = document.getElementById('survey-form');
+        
+        // 檢查表單是否填寫完整
+        if (!form.checkValidity()) {
+            alert("請確保所有評估指標皆已點選「是」或「否」再行提交，謝謝！");
+            
+            // 自動尋找第一個未填寫的題目並滾動到該處
+            const firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+        }
+
+        const formData = new FormData(form);
+        let htmlReportRows = "";
+        let htmlSuggestions = "";
+
+        // 走訪 4 個面向
+        for (let dId in definition) {
+            const dimension = definition[dId];
+            let highestUnlockedLevel = 0; 
+
+            // 依序檢查層級 1, 2, 3
+            for (let lId = 1; lId <= 3; lId++) {
+                const level = dimension.levels[lId];
+                let yesCount = 0;
+                
+                // 計算該層級所有題目選「是」的數量
+                level.keys.forEach(key => {
+                    if (formData.get(key) === "yes") {
+                        yesCount++;
+                    }
+                });
+
+                // 通過門檻：該層級達 2/3 (包含) 以上的項目為「是」
+                // 由於每個層級固定為 3 題，2/3 即代表答「是」的題數 >= 2
+                if (yesCount >= 2) {
+                    highestUnlockedLevel = lId;
+                } else {
+                    // 螺旋上升機制：若前一層級未通過，則不再向下計算
+                    break;
+                }
+            }
+
+            // 組合表格標籤
+            let levelText = "";
+            let badgeClass = `badge-${highestUnlockedLevel}`;
+            if (highestUnlockedLevel === 0) {
+                levelText = "尚在準備階段";
+            } else {
+                levelText = `層級 ${dId}-${highestUnlockedLevel}：${dimension.levels[highestUnlockedLevel].title}`;
+            }
+
+            htmlReportRows += `
+                <tr>
+                    <td style="font-weight: bold; color: #1a365d;">（${getChineseNumber(dId)}）${dimension.name}</td>
+                    <td><span class="badge ${badgeClass}">${levelText}</span></td>
+                </tr>
+            `;
+
+            // 組合具體策略與建議
+            let suggestionText = "";
+            if (highestUnlockedLevel === 0) {
+                suggestionText = dimension.unlockedZero;
+            } else {
+                suggestionText = dimension.levels[highestUnlockedLevel].nextAction;
+            }
+
+            htmlSuggestions += `
+                <div class="suggestion-box">
+                    <h4>📌 （${getChineseNumber(dId)}）${dimension.name} 發展策略</h4>
+                    <p>${suggestionText}</p>
+                </div>
+            `;
+        }
+
+        // 渲染到網頁畫面上
+        document.getElementById('result-tbody').innerHTML = htmlReportRows;
+        document.getElementById('suggestions-container').innerHTML = htmlSuggestions;
+        
+        // 顯示報告區塊並平滑捲動到該位置
+        const reportSection = document.getElementById('report-section');
+        reportSection.style.display = 'block';
+        reportSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function getChineseNumber(num) {
+        const mapping = { 1: "一", 2: "二", 3: "三", 4: "四" };
+        return mapping[num] || num;
+    }
+</script>
+
+</body>
+</html>
